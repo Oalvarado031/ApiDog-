@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐕 Dog API Explorer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <h1>🐶 Dog API Explorer</h1>
+            <p>Cliente (navegador) ↔ Servidor (dog.ceo)</p>
+        </header>
+
+        <main>
+            <aside class="control-panel">
+                <section class="card">
+                    <h2>🎮 Controles</h2>
+                    
+                    <button id="randomDog" class="btn primary">🎲 Perrito Aleatorio</button>
+                    <button id="multipleDogs" class="btn success">🐕 5 Perritos</button>
+
+                    <div class="breed-section">
+                        <label for="breedInput">🔍 Raza:</label>
+                        <input
+                            id="breedInput"
+                            list="razas"
+                            placeholder="Escribe o selecciona una raza"
+                            disabled
+                        >
+                        <datalist id="razas">
+                            <option value="Cargando razas..."></option>
+                        </datalist>
+                        <button id="searchBreed" class="btn secondary" disabled>Ver raza</button>
+                    </div>
+
+                    <div class="debug">
+                        <h3>📡 Última petición:</h3>
+                        <pre id="requestUrl" class="code">GET https://dog.ceo/api/breeds/image/random</pre>
+                        
+                        <h3>📦 Última respuesta:</h3>
+                        <pre id="jsonResponse" class="code">{
+  "message": "Esperando...",
+  "status": "success"
+}</pre>
+                    </div>
+                </section>
+            </aside>
+
+            <section class="results-panel">
+                <h2>🖼️ Resultados</h2>
+                <section id="dogContainer" class="dog-grid" aria-live="polite">
+                    <div class="placeholder">
+                        🐾 Haz clic en un botón
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
